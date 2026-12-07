@@ -474,8 +474,27 @@
             *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
         }
     </style>
+<style>
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
 
     <!-- BOOT SEQUENCE -->
     <div id="boot-screen">
@@ -542,6 +561,7 @@
         </span>
     </nav>
 
+    <main id="main">
     <!-- MAGIC GATE -->
     <div id="magic-gate">
         <div class="gate-title">OMEGA CORE // VAULT</div>
@@ -877,6 +897,7 @@
             > SYSTEM READY<br>> OMEGA CORE ONLINE<br>> NOIACORE SYNC<br>> JUDAS PROTOCOL ACTIVE<br>> AUDIO ENGINE STANDBY<br>> WAITING FOR INPUT...<br>
         </div>
     </div>
+    </main>
 
     <script>
         // ============ CONFIG & STATE ============

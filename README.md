@@ -1,42 +1,32 @@
-# belentani-judas-web
+# BELENTANI_OS // JUDAS-CORE — Arquivo Vivo (`belentani-judas-web`)
 
-> Archivo Vivo de JUDAS ERA OMEGA CORE: una sola página estática que reúne el universo narrativo, el archivo de lore y el portal visual de Belentani.
+> **Português (Canônico):** Edição estática consolidada (*Single-Page Creative OS*) de **JUDAS ERA OMEGA CORE**, reunindo dez secções narrativas navegáveis, gemas interativas, portal **Three.js** (`#diamonds-canvas`) e o capítulo documental `lore/arquivo-vivo.html`.
+>
+> **Español:** Archivo vivo de una sola página (`index.html` ≈ 136 KB + `lore/arquivo-vivo.html`) de **Pedro Marcos Santos Belentani (`BELENTANI` · `2938680 Records DK`)**.
 
-## Qué entrega
+## Mapa de Secções (`10/10`)
 
-- `index.html` (≈136 KB): página completa, sin build ni dependencias locales. Contiene diez secciones navegables:
-  `home`, `artist`, `music`, `judas`, `portal`, `gallery`, `ailab`, `challenges`, `contact` y `studio`.
-- `lore/arquivo-vivo.html`: capítulo de lore enlazado desde la página principal.
-- Navegación por puntos (`#dot-*`), pantalla de arranque (`#boot-screen`), gemas interactivas (`#gem-*`) y un canvas de Three.js (`#diamonds-canvas`).
-
-## Cómo verlo
-
-No hay `package.json`, ni instalación, ni compilación. Abre `index.html` en el navegador o sirve la carpeta con cualquier servidor estático:
-
-```bash
-npx --yes http-server . -p 8080
+```mermaid
+flowchart LR
+  Boot["#boot-screen · Inicialização"] --> Hub["index.html · 10 Secções"]
+  Hub --> S1["home · artist · music · judas"]
+  Hub --> S2["portal · gallery · ailab"]
+  Hub --> S3["challenges · contact · studio"]
+  Hub --> Lore["lore/arquivo-vivo.html · Cânone Documental"]
 ```
 
-## Dependencias externas
+## Execução e Verificação Rápida (PowerShell 5.1)
 
-La página carga desde CDN, así que necesita conexión a internet:
+```powershell
+# 1. Servir localmente sem build
+python -m http.server 8080
 
-- GSAP 3.12.5 + ScrollTrigger + ScrollToPlugin (cdnjs)
-- three r158 y sus pasadas de postprocesado (jsDelivr)
-- Tone.js 15.0.4 (cdnjs)
-- Google Fonts (Chakra Petch, Cinzel Decorative, JetBrains Mono, Orbitron, Inter)
-
-Sin red, la estructura y el texto siguen visibles, pero se pierden animaciones, audio y el canvas 3D.
-
-## Verificación
-
-```bash
-grep -c '<section' index.html      # 10 secciones
-ls lore/arquivo-vivo.html          # lore presente
+# 2. Verificar as 10 secções e o arquivo de lore
+(Select-String -Path .\index.html -Pattern '<section').Count
+Test-Path .\lore\arquivo-vivo.html
 ```
 
-## Estado y límites
+## Notas de Arquitetura
 
-- Sitio puramente estático y de una sola página: no hay backend, rutas ni estado persistente.
-- El contenido editorial vive dentro del propio HTML; cualquier cambio de texto es una edición directa del archivo.
-- Publicable en cualquier hosting estático (GitHub Pages, Netlify, Vercel) sin configuración de build.
+- **Degradação Progressiva:** O texto editorial, a estrutura semântica e o capítulo `lore/arquivo-vivo.html` permanecem legíveis sem rede; animações GSAP, síntese Tone.js e o canvas `#diamonds-canvas` são ativados quando os recursos gráficos estão disponíveis.
+- **Contacto Canónico:** [belentani7studio@proton.com](mailto:belentani7studio@proton.com) · GitHub [@belentani7](https://github.com/belentani7)
