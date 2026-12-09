@@ -11,19 +11,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r158/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/postprocessing/EffectComposer.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/postprocessing/RenderPass.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/postprocessing/ShaderPass.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/postprocessing/MaskPass.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/shaders/CopyShader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/shaders/LuminosityHighPassShader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/postprocessing/UnrealBloomPass.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/15.0.4/Tone.js"></script>
     
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/"}}</script>
+
     <style>
         :root {
             --bg-void: #050505;
@@ -565,7 +556,7 @@
     <!-- MAGIC GATE -->
     <div id="magic-gate">
         <div class="gate-title">OMEGA CORE // VAULT</div>
-        <div class="mbox" id="mbox" onclick="gateTouch()">
+        <div class="mbox" id="mbox" role="button" tabindex="0" aria-label="Activar firma del núcleo" onclick="gateTouch()">
             <div class="face f1">⬡</div><div class="face f2">◉</div><div class="face f3">⌬</div>
             <div class="face f4">▣</div><div class="face f5">⏣</div><div class="face f6">⚙</div>
         </div>
@@ -876,7 +867,7 @@
     <div class="audio-player" id="audioPlayer">
         <div class="audio-info">
             <div class="audio-title" id="audioTitle">JUDAS MASTER</div>
-            <div class="audio-meta" id="audioMeta">24-bit / 48 kHz • -14.0 LUFS • Verificado</div>
+            <div class="audio-meta" id="audioMeta" role="status">Audio no disponible en esta edición</div>
         </div>
         <div class="audio-progress" id="audioProgress" onclick="seekAudio(event)">
             <div class="audio-progress-fill" id="audioProgressFill"></div>
@@ -884,7 +875,7 @@
         <div class="audio-time" id="audioTime">0:00 / 3:59</div>
         <div class="audio-controls">
             <button class="audio-btn" onclick="toggleMute()" id="muteBtn" aria-label="Silenciar">🔊</button>
-            <button class="audio-btn play" onclick="togglePlay()" id="playBtn" aria-label="Reproducir">▶</button>
+            <button class="audio-btn play" onclick="togglePlay()" id="playBtn" aria-label="Reproducir" disabled>▶</button>
             <button class="audio-btn" onclick="prevTrack()" aria-label="Anterior">⏮</button>
             <button class="audio-btn" onclick="nextTrack()" aria-label="Siguiente">⏭</button>
             <input type="range" class="audio-volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.7" oninput="setVolume(this.value)" aria-label="Volumen">
@@ -911,12 +902,11 @@
             {id:'deep-master', title:'DEEP / REPAIRED MASTER', src:'', duration:250, meta:'24-bit Repair Pipeline'},
         ];
         let currentTrack = 0;
-        let audioCtx = null;
         let audioElement = null;
-        let analyser = null;
         let isPlaying = false;
         let isMuted = false;
         let masterVolume = 0.7;
+        let THREE, raycaster, mouse;
 
         // ============ BOOT SEQUENCE ============
         const bootLogs = [
@@ -957,15 +947,14 @@
             } else {
                 setTimeout(() => {
                     document.getElementById('boot-screen').classList.add('done');
-                    gsap.to('#preTitle', {opacity: 1, y: 0, duration: 1, delay: 0.5, ease: 'power3.out'});
-                    gsap.to('#heroTitle', {opacity: 1, y: 0, duration: 1.2, delay: 0.8, ease: 'power3.out'});
-                    gsap.to('#subtitle', {opacity: 1, y: 0, duration: 1, delay: 1.2, ease: 'power3.out'});
-                    gsap.to('#ctaBtn', {opacity: 1, y: 0, duration: 1, delay: 1.5, ease: 'power3.out'});
-                    gsap.to('.nav-dots .nav-dot', {opacity: 1, stagger: 0.1, delay: 1.5});
+                    const selectors = '#preTitle, #heroTitle, #subtitle, #ctaBtn, .nav-dots .nav-dot';
+                    if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        window.gsap.to(selectors, {opacity: 1, y: 0, duration: 0.8, stagger: 0.05});
+                    } else {
+                        document.querySelectorAll(selectors).forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+                    }
                     initAudio();
-                    initThreeJS();
-                    initRelicsUniverse();
-                    initOmegaUniverse();
+                    initVisuals();
                 }, 500);
             }
         }
@@ -1008,7 +997,8 @@
         sections.forEach(id => observer.observe(document.getElementById(id)));
 
         function animateSectionEntry(section) {
-            gsap.fromTo(section.querySelectorAll('.section-title, .section-subtitle, .narrative-block, .grid-4 > *'), 
+            if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            window.gsap.fromTo(section.querySelectorAll('.section-title, .section-subtitle, .narrative-block, .grid-4 > *'),
                 {opacity: 0, y: 30}, 
                 {opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out'});
         }
@@ -1017,6 +1007,9 @@
         let gateTouches = 0;
         const gateGems = document.querySelectorAll('.gate-gem');
         const gateText = document.getElementById('gateText');
+        document.getElementById('mbox').addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); gateTouch(); }
+        });
         const gateMessages = [
             '> NÚCLEO SELLADO — SEGURIDAD BIOMÉTRICA NIVEL 5<br>> PULSA EL CORE PARA INYECTAR LAS 5 FIRMAS',
             '> FIRMA 1/5: PEDRO // LA ROCA // INYECTADA ✓<br>> GEM: <span style="color:var(--gold-sacred)">ORO</span> ACTIVADA',
@@ -1041,17 +1034,10 @@
         }
 
         // ============ AUDIO PLAYER ============
-        async function initAudio() {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function initAudio() {
             audioElement = new Audio();
             audioElement.crossOrigin = 'anonymous';
             
-            // Create analyser for visualization
-            analyser = audioCtx.createAnalyser();
-            analyser.fftSize = 256;
-            const source = audioCtx.createMediaElementSource(audioElement);
-            source.connect(analyser);
-            analyser.connect(audioCtx.destination);
             
             audioElement.addEventListener('timeupdate', updateAudioUI);
             audioElement.addEventListener('ended', nextTrack);
@@ -1065,28 +1051,36 @@
             currentTrack = index;
             const track = TRACKS[index];
             document.getElementById('audioTitle').textContent = track.title;
-            document.getElementById('audioMeta').textContent = track.meta;
-            document.getElementById('playBtn').textContent = '▶';
+            document.getElementById('audioMeta').textContent = track.src ? track.meta : 'Audio no disponible en esta edición';
+            const button = document.getElementById('playBtn');
+            button.textContent = '▶';
+            button.disabled = !track.src;
             isPlaying = false;
-            
-            // In a real deployment, these would be actual audio URLs
-            // For now, we'll create a silent buffer for UI demo
-            if (audioCtx && audioCtx.state === 'suspended') {
-                await audioCtx.resume();
+            if (audioElement) {
+                audioElement.pause();
+                if (track.src) audioElement.src = track.src;
+                else if (audioElement.hasAttribute('src')) { audioElement.removeAttribute('src'); audioElement.load(); }
             }
-            log(`TRACK LOADED: ${track.title}`);
+            document.getElementById('audioTime').textContent = '0:00 / 0:00';
+            document.getElementById('audioProgressFill').style.width = '0%';
+            log(`TRACK SELECTED: ${track.title}`);
         }
-        function togglePlay() {
-            if (!audioElement) return;
+        async function togglePlay() {
+            if (!audioElement || !TRACKS[currentTrack].src) return;
+            const button = document.getElementById('playBtn');
             if (isPlaying) {
                 audioElement.pause();
-                document.getElementById('playBtn').textContent = '▶';
-            } else {
-                if (audioCtx.state === 'suspended') await audioCtx.resume();
-                audioElement.play().catch(e => log(`AUDIO PLAY ERROR: ${e.message}`));
-                document.getElementById('playBtn').textContent = '⏸';
+                isPlaying = false;
+                button.textContent = '▶';
+                return;
             }
-            isPlaying = !isPlaying;
+            try {
+                await audioElement.play();
+                isPlaying = true;
+                button.textContent = '⏸';
+            } catch {
+                document.getElementById('audioMeta').textContent = 'No se pudo reproducir este archivo.';
+            }
         }
         function toggleMute() {
             if (!audioElement) return;
@@ -1129,6 +1123,25 @@
         }
 
         // ============ THREE.JS BACKGROUND ============
+        async function initVisuals() {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            try {
+                const [core, {EffectComposer}, {RenderPass}, {UnrealBloomPass}] = await Promise.all([
+                    import('three'),
+                    import('three/addons/postprocessing/EffectComposer.js'),
+                    import('three/addons/postprocessing/RenderPass.js'),
+                    import('three/addons/postprocessing/UnrealBloomPass.js'),
+                ]);
+                THREE = {...core, EffectComposer, RenderPass, UnrealBloomPass};
+                raycaster = new THREE.Raycaster();
+                mouse = new THREE.Vector2();
+                for (const start of [initThreeJS, initRelicsUniverse, initOmegaUniverse]) {
+                    try { start(); } catch { log('VISUAL 3D NO DISPONIBLE'); }
+                }
+            } catch {
+                log('MÓDULOS 3D NO DISPONIBLES');
+            }
+        }
         let threeScene, threeCamera, threeRenderer, threeComposer, bloomPass;
         let particles, particleGeometry, particleMaterial;
         function initThreeJS() {
@@ -1346,6 +1359,7 @@
             relicsRenderer.render(relicsScene, relicsCamera);
         }
         function openRelics() {
+            if (!relicsRenderer) { alert('Vista 3D no disponible en este dispositivo.'); return; }
             document.getElementById('relics-overlay').classList.add('active');
             document.body.style.overflow = 'hidden';
             relicsRenderer.setSize(window.innerWidth, window.innerHeight);
@@ -1371,9 +1385,8 @@
         }
 
         // Raycasting for relics
-        const raycaster = new THREE.Raycaster();
-        const mouse = new THREE.Vector2();
         document.getElementById('relics-overlay').addEventListener('pointerdown', e => {
+            if (!raycaster || !relicsCamera) return;
             relicsPointer.down = true; relicsPointer.x = e.clientX; relicsPointer.y = e.clientY;
             mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
             mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
@@ -1533,6 +1546,7 @@
             omegaComposer.render();
         }
         function openOmega() {
+            if (!omegaRenderer || !omegaComposer) { alert('Vista 3D no disponible en este dispositivo.'); return; }
             document.getElementById('omega-overlay').classList.add('active');
             document.body.style.overflow = 'hidden';
             omegaRenderer.setSize(window.innerWidth, window.innerHeight);
@@ -1568,14 +1582,14 @@
             });
         });
         document.addEventListener('mouseenter', e => {
-            if (e.target.matches('a, button, .tool-card, .nav-dot, .cta-btn, .audio-btn, .overlay-close, .gate-gem, .mbox, .object-chip, .nav-btn, .icon-btn, .pill-btn')) {
+            if (e.target instanceof Element && e.target.matches('a, button, .tool-card, .nav-dot, .cta-btn, .audio-btn, .overlay-close, .gate-gem, .mbox, .object-chip, .nav-btn, .icon-btn, .pill-btn')) {
                 document.body.dataset.hover = 'true';
                 cursorOutline.classList.add('hover');
                 cursorBox.classList.add('active');
             }
         }, true);
         document.addEventListener('mouseleave', e => {
-            if (e.target.matches('a, button, .tool-card, .nav-dot, .cta-btn, .audio-btn, .overlay-close, .gate-gem, .mbox, .object-chip, .nav-btn, .icon-btn, .pill-btn')) {
+            if (e.target instanceof Element && e.target.matches('a, button, .tool-card, .nav-dot, .cta-btn, .audio-btn, .overlay-close, .gate-gem, .mbox, .object-chip, .nav-btn, .icon-btn, .pill-btn')) {
                 document.body.dataset.hover = '';
                 cursorOutline.classList.remove('hover');
                 cursorBox.classList.remove('active');
@@ -1614,15 +1628,15 @@
 
         // ============ KEYBOARD SHORTCUTS ============
         window.addEventListener('keydown', e => {
-            if (e.target.tagName === 'INPUT') return;
-            if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+            if (e.key === 'Escape') { closeRelics(); closeOmega(); return; }
+            if (e.target instanceof Element && e.target.closest('input, button, a, textarea, select, [contenteditable]')) return;
+            if (e.key === ' ' && TRACKS[currentTrack].src) { e.preventDefault(); togglePlay(); }
             if (e.key === 'm') { toggleMute(); }
             if (e.key === 'ArrowRight') { nextTrack(); }
             if (e.key === 'ArrowLeft') { prevTrack(); }
             if (e.key === 'ArrowUp') { setVolume(Math.min(1, masterVolume + 0.1)); document.getElementById('volumeSlider').value = masterVolume; }
             if (e.key === 'ArrowDown') { setVolume(Math.max(0, masterVolume - 0.1)); document.getElementById('volumeSlider').value = masterVolume; }
             if (e.key === 'r' || e.key === 'R') { if (document.getElementById('relics-overlay').classList.contains('active')) { } else if (document.getElementById('omega-overlay').classList.contains('active')) { } else { log('SYSTEM RESET'); location.reload(); } }
-            if (e.key === 'Escape') { closeRelics(); closeOmega(); }
             if (e.key >= '1' && e.key <= '9') { const idx = parseInt(e.key) - 1; if (idx < sections.length) scrollToSection(sections[idx]); }
         });
 
@@ -1630,14 +1644,14 @@
         window.addEventListener('resize', () => {
             if (relicsRenderer) relicsRenderer.setSize(window.innerWidth, window.innerHeight);
             if (omegaRenderer) omegaRenderer.setSize(window.innerWidth, window.innerHeight);
-            if (threeRenderer) { threeRenderer.setSize(window.innerWidth, window.innerHeight); threeComposer.setSize(window.innerWidth, window.innerHeight); }
+            if (threeRenderer && threeComposer) { threeRenderer.setSize(window.innerWidth, window.innerHeight); threeComposer.setSize(window.innerWidth, window.innerHeight); }
         });
 
         // ============ INIT ============
         document.addEventListener('DOMContentLoaded', () => {
             // Show terminal after boot
             setTimeout(() => {
-                gsap.to('#terminal', {opacity: 1, x: 0, duration: 1, delay: 4, ease: 'power3.out'});
+                if (window.gsap) window.gsap.to('#terminal', {opacity: 1, x: 0, duration: 1, delay: 4, ease: 'power3.out'});
             }, 5000);
         });
     </script>

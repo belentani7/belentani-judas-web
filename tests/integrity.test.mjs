@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { Script } from "node:vm";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -47,4 +48,16 @@ test("local asset and navigation references resolve", () => {
     if (!existsSync(target)) missing.push(reference);
   }
   assert.deepEqual(missing, []);
+});
+
+test("classic inline JavaScript parses in the browser", () => {
+  const block = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.equal(block.length, 1);
+  assert.doesNotThrow(() => new Script(block[0][1]));
+});
+
+test("postprocessing is loaded as modules and missing masters cannot play", () => {
+  assert.match(html, /import\('three\/addons\/postprocessing\/EffectComposer.js'\)/);
+  assert.doesNotMatch(html, /<script src="[^"]*examples\/jsm\//);
+  assert.match(html, /id="playBtn" aria-label="Reproducir" disabled/);
 });
