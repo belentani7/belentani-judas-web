@@ -194,12 +194,13 @@
             padding: 10px 14px; background: rgba(5,0,2,0.55); backdrop-filter: blur(18px);
             border-bottom: 1px solid rgba(255,0,60,0.25); pointer-events: auto; border-radius: 999px;
         }
-        .top-nav a { 
+        .top-nav a, .top-nav button.lang-btn { 
             font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; 
             color: var(--text-dim); text-decoration: none; padding: 7px 12px; 
             border: 1px solid transparent; transition: all .3s; cursor: none;
         }
-        .top-nav a:hover, .top-nav a.active { 
+        .top-nav button.lang-btn { background: transparent; }
+        .top-nav a:hover, .top-nav a.active, .top-nav button.lang-btn:hover { 
             color: var(--red-blood); border-color: rgba(255,0,60,0.4); 
             background: rgba(255,0,60,0.08); box-shadow: 0 0 15px rgba(255,0,60,0.15);
         }
@@ -554,10 +555,10 @@
         <a href="#relics" data-sec="relics" onclick="event.preventDefault();openRelics()">RELIQUIAS</a>
         <a href="#omega" data-sec="omega" onclick="event.preventDefault();openOmega()">OMEGA</a>
         <span style="display:flex;gap:2px;margin-left:10px;">
-            <a href="#" data-lang="es" class="lang-btn active" onclick="event.preventDefault();setLang('es')">ES</a>
-            <a href="#" data-lang="en" class="lang-btn" onclick="event.preventDefault();setLang('en')">EN</a>
-            <a href="#" data-lang="pt" class="lang-btn" onclick="event.preventDefault();setLang('pt')">PT</a>
-            <a href="#" data-lang="ca" class="lang-btn" onclick="event.preventDefault();setLang('ca')">CA</a>
+            <button type="button" data-lang="es" class="lang-btn active">ES</button>
+            <button type="button" data-lang="en" class="lang-btn">EN</button>
+            <button type="button" data-lang="pt" class="lang-btn">PT</button>
+            <button type="button" data-lang="ca" class="lang-btn">CA</button>
         </span>
     </nav>
 
@@ -988,9 +989,13 @@
         }
         function setLang(lang) {
             document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-            document.querySelector(`[data-lang=\"${lang}\"]`).classList.add('active');
+            document.querySelector(`.lang-btn[data-lang=\"${lang}\"]`).classList.add('active');
+            document.documentElement.lang = lang;
             log(`LANGUAGE: ${lang.toUpperCase()}`);
         }
+        document.querySelectorAll('.lang-btn').forEach(button => {
+            button.addEventListener('click', () => setLang(button.dataset.lang));
+        });
 
         // ============ INTERSECTION OBSERVER FOR SECTIONS ============
         const observer = new IntersectionObserver((entries) => {
