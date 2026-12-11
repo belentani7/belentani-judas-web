@@ -1,0 +1,51 @@
+{
+  "name": "belentani-judas-web",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "npx serve . -p 4173",
+    "build": "echo 'Static site - no build required'",
+    "preview": "npx serve dist -p 4173",
+    "lint": "npx htmlhint *.html",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "echo 'Static site - no tests configured'",
+    "prepare": "husky install",
+    "precommit": "lint-staged"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "htmlhint": "^1.1.4",
+    "prettier": "^3.3.0",
+    "husky": "^9.1.0",
+    "lint-staged": "^15.2.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "author": "Pedro Marcos Santos Belentani (BELENTANI)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/belentani/belentani-judas-web"
+  },
+  "bugs": {
+    "url": "https://github.com/belentani/belentani-judas-web/issues"
+  },
+  "homepage": "https://judas-web.belentani.dev",
+  "description": "BELENTANI JUDAS WEB — Judas Priest immersive experience. Static HTML/CSS/JS with lore, audio visualization, and interactive elements.",
+  "keywords": [
+    "judas-priest",
+    "music",
+    "immersive",
+    "audio-visualization",
+    "html",
+    "css",
+    "javascript",
+    "belentani",
+    "noiacore"
+  ]
+}

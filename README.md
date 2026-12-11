@@ -1,6 +1,6 @@
 # BELENTANI_OS // JUDAS-CORE — Arquivo Vivo (`belentani-judas-web`)
 
-> **Português (Canônico):** Edição estática consolidada (*Single-Page Creative OS*) de **JUDAS ERA OMEGA CORE**, reunindo dez secções narrativas navegáveis, gemas interativas, portal **Three.js** (`#diamonds-canvas`) e o capítulo documental `lore/arquivo-vivo.html`.
+> **Português (Canônico):** Edição estática consolidada (_Single-Page Creative OS_) de **JUDAS ERA OMEGA CORE**, reunindo dez secções narrativas navegáveis, gemas interativas, portal **Three.js** (`#diamonds-canvas`) e o capítulo documental `lore/arquivo-vivo.html`.
 >
 > **Español:** Archivo vivo de una sola página (`index.html` ≈ 136 KB + `lore/arquivo-vivo.html`) de **Pedro Marcos Santos Belentani (`BELENTANI` · `2938680 Records DK`)**.
 

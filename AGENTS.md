@@ -1,8 +1,7 @@
-# AGENTS.md
+# AGENTS.md — belentani-judas-web
 
-## ¿Qué es este repositorio
-
-`belentani-judas-web` es el sitio web del proyecto Judas (satélite) dentro del ecosistema BELENTANI / NOIACORE / PVC-U.
+> **Template:** `../../../belentani-forge/templates/AGENTS.md.template`
+> **Project overrides:** See below.
 
 ## Stack
 
@@ -17,20 +16,9 @@
 ## Despliegue
 
 No hay configuración de despliegue activa. Verificar antes de publicar:
+
 - HTML: `validate-html.ps1` (reglas de accesibilidad y semántica).
-
-## Seguridad
-
-- No commitear `.env`, claves ni secretos. Usar variables de entorno de usuario.
-- Escaneo de secretos: `.gitleaks.toml` (gitleaks).
 
 ## Licencia
 
 MIT (código del ecosistema © Pedro Marcos Santos Belentani).
-
-## Idioma de documentación
-
-Português > Español > English + Català
-
----
-Generado automáticamente por NOIACORE forge. Revisar y completar antes de publicar.

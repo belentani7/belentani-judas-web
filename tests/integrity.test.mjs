@@ -16,13 +16,19 @@ test("document shell declares Spanish and the canonical title", () => {
 
 test("the ten narrative sections are present", () => {
   const sections = html.match(/<section\b/gi) ?? [];
-  assert.ok(sections.length >= 10, `expected at least 10 sections, found ${sections.length}`);
+  assert.ok(
+    sections.length >= 10,
+    `expected at least 10 sections, found ${sections.length}`,
+  );
 });
 
 test("the lore chapter exists and is not a stub", () => {
   const lorePath = join(root, "lore", "arquivo-vivo.html");
   assert.ok(existsSync(lorePath), "lore/arquivo-vivo.html is missing");
-  assert.ok(readFileSync(lorePath, "utf8").length > 1000, "lore chapter is suspiciously small");
+  assert.ok(
+    readFileSync(lorePath, "utf8").length > 1000,
+    "lore chapter is suspiciously small",
+  );
 });
 
 test("the document has no duplicate ids", () => {
@@ -37,10 +43,13 @@ test("the document has no duplicate ids", () => {
 });
 
 test("local asset and navigation references resolve", () => {
-  const references = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((match) => match[1]);
+  const references = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(
+    (match) => match[1],
+  );
   const missing = [];
   for (const reference of references) {
-    if (/^(?:https?:|mailto:|tel:|data:|javascript:|#)/i.test(reference)) continue;
+    if (/^(?:https?:|mailto:|tel:|data:|javascript:|#)/i.test(reference))
+      continue;
     const clean = reference.split(/[?#]/)[0];
     if (!clean) continue;
     const target = join(root, clean.replace(/^\//, ""));
