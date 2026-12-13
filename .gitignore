@@ -127,3 +127,5 @@ secrets.json
 npm-debug.log*
 yarn-integrity
 
+*.bak*
+*.bak-*
