@@ -129,3 +129,6 @@ yarn-integrity
 
 *.bak*
 *.bak-*
+
+# Local editor and recovery artifacts
+*.tmp
