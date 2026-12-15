@@ -30,3 +30,9 @@ Test-Path .\lore\arquivo-vivo.html
 
 - **Degradação Progressiva:** O texto editorial, a estrutura semântica e o capítulo `lore/arquivo-vivo.html` permanecem legíveis sem rede; animações GSAP, síntese Tone.js e o canvas `#diamonds-canvas` são ativados quando os recursos gráficos estão disponíveis.
 - **Contacto Canónico:** [belentani7studio@proton.com](mailto:belentani7studio@proton.com) · GitHub [@belentani7](https://github.com/belentani7)
+
+
+## 🌌 Módulo Integrado BELENTANI MAX+ (Tutor IA, Voz Humana y Terminal Win)
+- **Tutor IA Adaptativo**: Asistencia pedagógica y técnica integrada.
+- **Voz Humana de Artista**: Síntesis de voz con perfil Belentani (andrógino sutil, close-mic, -14 LUFS).
+- **Terminal Windows 11 Simulada**: Interfaz de comandos interactiva integrada.

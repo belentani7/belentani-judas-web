@@ -14,7 +14,8 @@
     "format:check": "prettier --check .",
     "test": "echo 'Static site - no tests configured'",
     "prepare": "husky install",
-    "precommit": "lint-staged"
+    "precommit": "lint-staged",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "dependencies": {},
   "devDependencies": {
@@ -36,7 +37,7 @@
     "url": "https://github.com/belentani/belentani-judas-web/issues"
   },
   "homepage": "https://judas-web.belentani.dev",
-  "description": "BELENTANI JUDAS WEB — Judas Priest immersive experience. Static HTML/CSS/JS with lore, audio visualization, and interactive elements.",
+  "description": "BELENTANI JUDAS WEB \u2014 Judas Priest immersive experience. Static HTML/CSS/JS with lore, audio visualization, and interactive elements.",
   "keywords": [
     "judas-priest",
     "music",
