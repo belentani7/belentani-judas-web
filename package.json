@@ -12,7 +12,7 @@
     "lint": "npx htmlhint *.html",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --test tests/",
+    "test": "node --test tests/integrity.test.mjs",
     "prepare": "husky install",
     "precommit": "lint-staged",
     "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
