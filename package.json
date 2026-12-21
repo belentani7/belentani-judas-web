@@ -7,12 +7,12 @@
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev": "npx serve . -p 4173",
-    "build": "echo 'Static site - no build required'",
-    "preview": "npx serve dist -p 4173",
+    "build": "npm test",
+    "preview": "serve . -p 4173",
     "lint": "npx htmlhint *.html",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "echo 'Static site - no tests configured'",
+    "test": "node --test tests/",
     "prepare": "husky install",
     "precommit": "lint-staged",
     "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
@@ -31,15 +31,14 @@
   "author": "Pedro Marcos Santos Belentani (BELENTANI)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/belentani/belentani-judas-web"
+    "url": "https://github.com/belentani7/belentani-judas-web"
   },
   "bugs": {
-    "url": "https://github.com/belentani/belentani-judas-web/issues"
+    "url": "https://github.com/belentani7/belentani-judas-web/issues"
   },
   "homepage": "https://judas-web.belentani.dev",
-  "description": "BELENTANI JUDAS WEB \u2014 Judas Priest immersive experience. Static HTML/CSS/JS with lore, audio visualization, and interactive elements.",
+  "description": "BELENTANI JUDAS ERA OMEGA CORE — immersive static artistic experience with lore, audio visualization and interactive elements.",
   "keywords": [
-    "judas-priest",
     "music",
     "immersive",
     "audio-visualization",
